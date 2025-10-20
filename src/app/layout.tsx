@@ -9,8 +9,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Yao - Full Stack Developer",
-  description: "Personal portfolio of Yao, a full-stack developer specializing in React, Next.js, TailwindCSS, and modern web technologies",
+  title: "Yao - Frontend Developer",
+  description:
+    "Personal portfolio of Yao, a frontend developer specializing in React, Next.js, TailwindCSS, and modern web technologies",
 };
 
 export default function RootLayout({
@@ -21,9 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} font-sans antialiased`}>
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -1,107 +1,109 @@
-'use client';
+"use client";
 
-import { useLanguage } from '@/contexts/LanguageContext';
-import { ExternalLink, Github } from 'lucide-react';
+import { useLanguage } from "@/contexts/LanguageContext";
+import { ExternalLink } from "lucide-react";
 
 export default function Projects() {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
 
   const projects = [
     {
-      title: language === 'zh' ? '电商平台' : 'E-commerce Platform',
-      description: language === 'zh' 
-        ? '使用 Next.js 和 TailwindCSS 构建的现代化电商平台，支持购物车、支付等功能'
-        : 'Modern e-commerce platform built with Next.js and TailwindCSS, featuring shopping cart and payment integration',
-      tech: ['Next.js', 'React', 'TailwindCSS', 'Stripe'],
-      image: '/project1.jpg',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      title: language === "zh" ? "电商平台" : "E-commerce Platform",
+      description:
+        language === "zh"
+          ? "使用 Next.js 和 TailwindCSS 构建的现代化电商平台，实现了完整的购物流程、支付集成和用户管理系统。"
+          : "Modern e-commerce platform built with Next.js and TailwindCSS, featuring complete shopping flow, payment integration, and user management system.",
+      tech: ["Next.js", "React", "TailwindCSS", "Stripe", "PostgreSQL"],
+      demo: "https://demo.com",
+      image: "/project1.jpg",
     },
     {
-      title: language === 'zh' ? '任务管理应用' : 'Task Management App',
-      description: language === 'zh'
-        ? '基于 React 和 shadcn/ui 的任务管理应用，支持拖拽排序和实时协作'
-        : 'Task management app built with React and shadcn/ui, featuring drag-and-drop and real-time collaboration',
-      tech: ['React', 'TypeScript', 'shadcn/ui', 'Firebase'],
-      image: '/project2.jpg',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      title: language === "zh" ? "任务管理应用" : "Task Management App",
+      description:
+        language === "zh"
+          ? "基于 React 和 shadcn/ui 的任务管理应用，支持拖拽排序、实时协作和数据可视化。"
+          : "Task management app built with React and shadcn/ui, featuring drag-and-drop, real-time collaboration, and data visualization.",
+      tech: ["React", "TypeScript", "shadcn/ui", "Firebase"],
+      demo: "https://demo.com",
+      image: "/project2.jpg",
     },
     {
-      title: language === 'zh' ? '个人博客系统' : 'Personal Blog System',
-      description: language === 'zh'
-        ? '使用 Next.js 和 MDX 构建的博客系统，支持 Markdown 编写和代码高亮'
-        : 'Blog system built with Next.js and MDX, supporting Markdown writing and code highlighting',
-      tech: ['Next.js', 'MDX', 'TailwindCSS', 'Vercel'],
-      image: '/project3.jpg',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      title: language === "zh" ? "个人博客系统" : "Personal Blog System",
+      description:
+        language === "zh"
+          ? "使用 Next.js 和 MDX 构建的博客系统，支持 Markdown 编写、代码高亮和 SEO 优化。"
+          : "Blog system built with Next.js and MDX, supporting Markdown writing, code highlighting, and SEO optimization.",
+      tech: ["Next.js", "MDX", "TailwindCSS", "Vercel"],
+      demo: "https://demo.com",
+      image: "/project3.jpg",
     },
   ];
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            {t('projects.title')}
-          </h2>
-          <p className="text-gray-400 text-lg">{t('projects.description')}</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group rounded-xl overflow-hidden bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-sm border border-white/10 hover:border-purple-500/50 transition-all duration-300 hover:scale-105"
-            >
-              <div className="aspect-video bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
-                <div className="text-6xl opacity-20">🚀</div>
-              </div>
-              
-              <div className="p-6 space-y-4">
-                <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, techIdx) => (
-                    <span
-                      key={techIdx}
-                      className="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30"
+    <section
+      id="projects"
+      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+    >
+      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+          {language === "zh" ? "项目" : "Projects"}
+        </h2>
+      </div>
+      <div>
+        <ul className="group/list">
+          {projects.map((project, index) => (
+            <li key={index} className="mb-12">
+              <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
+                <div className="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <a
+                      className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link text-base"
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                      <span>
+                        {project.title}
+                        <span className="inline-block ml-1">
+                          <ExternalLink className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none" />
+                        </span>
+                      </span>
+                    </a>
+                  </h3>
+                  <p className="mt-2 text-sm leading-normal">
+                    {project.description}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+                    {project.tech.map((tech, techIndex) => (
+                      <li key={techIndex} className="mr-1.5 mt-2">
+                        <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
+                          {tech}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div className="flex gap-4 pt-4">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    {t('projects.viewCode')}
-                  </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    {t('projects.viewProject')}
-                  </a>
+                <div className="z-10 sm:order-1 sm:col-span-2">
+                  <img
+                    alt={project.title}
+                    loading="lazy"
+                    width="200"
+                    height="48"
+                    decoding="async"
+                    className="rounded border-2 border-slate-200/10 transition group-hover:border-slate-200/30 sm:order-1 sm:col-span-2 sm:translate-y-1"
+                    style={{ color: "transparent" }}
+                    src={project.image}
+                    onError={(e) => {
+                      e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='112'%3E%3Crect fill='%23334155' width='200' height='112'/%3E%3Ctext fill='%2394a3b8' font-family='sans-serif' font-size='14' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3EProject%3C/text%3E%3C/svg%3E";
+                    }}
+                  />
                 </div>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
